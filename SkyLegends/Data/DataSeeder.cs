@@ -68,6 +68,33 @@ namespace SkyLegends.Data
                 );
                 await context.SaveChangesAsync();
             }
+
+            // Ensure specific real posters exist (if table was already seeded with placeholders)
+            if (!context.Posters.Any(p => p.Title == "F-16 Fighting Falcon"))
+            {
+                context.Posters.Add(new Poster
+                {
+                    Title = "F-16 Fighting Falcon",
+                    Description = "Il caccia multiruolo per eccellenza. Agilità e potenza in un unico pacchetto.",
+                    ImageUrl = "/img/posters/F-16 Falcon.jpg",
+                    Tags = "F-16, USAF, Fighter",
+                    CreatedAt = DateTime.UtcNow
+                });
+            }
+
+            if (!context.Posters.Any(p => p.Title == "Ultimate Dogfight"))
+            {
+                context.Posters.Add(new Poster
+                {
+                    Title = "Ultimate Dogfight",
+                    Description = "Combattimento aereo ravvicinato. Adrenalina pura ad alta quota.",
+                    ImageUrl = "/img/posters/Dogfight.webp",
+                    Tags = "Dogfight, Action, Vintage",
+                    CreatedAt = DateTime.UtcNow
+                });
+            }
+
+            await context.SaveChangesAsync();
         }
     }
 }
