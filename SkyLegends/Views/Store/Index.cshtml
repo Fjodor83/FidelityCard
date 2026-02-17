@@ -1,0 +1,40 @@
+@model IEnumerable<SkyLegends.Models.Poster>
+
+@{
+    ViewData["Title"] = "Catalogo";
+}
+
+<div class="bg-jet-black min-h-screen py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h1 class="text-3xl font-extrabold text-white sm:text-4xl">
+                Catalogo Poster
+            </h1>
+            <p class="mt-4 text-xl text-gray-400">
+                Scegli la tua prossima leggenda.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-y-10 sm:grid-cols-2 gap-x-6 lg:grid-cols-3 xl:gap-x-8">
+            @foreach (var item in Model)
+            {
+                <div
+                    class="group relative bg-titanium-grey rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105 border border-sky-night-blue">
+                    <div class="aspect-w-3 aspect-h-4 bg-gray-200 group-hover:opacity-75 sm:aspect-none sm:h-96">
+                        <img src="@item.ImageUrl" alt="@item.Title"
+                            class="w-full h-full object-center object-cover sm:w-full sm:h-full">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-lg font-medium text-white">
+                            <a asp-action="Details" asp-route-id="@item.Id">
+                                <span aria-hidden="true" class="absolute inset-0"></span>
+                                @item.Title
+                            </a>
+                        </h3>
+                        <p class="mt-1 text-sm text-gray-400">@item.Tags</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
